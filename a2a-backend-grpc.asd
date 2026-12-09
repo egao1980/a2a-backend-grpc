@@ -1,7 +1,7 @@
 (defsystem "a2a-backend-grpc"
   :version "0.2.0"
   :description "gRPC / protobuf binding for a2a-protocol"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("a2a-protocol" "rpc-protocol" "rpc-protocol-grpc")
   :properties (:cl-repo (:ci (:with ("dissect"))))
