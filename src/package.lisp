@@ -8,6 +8,9 @@
            #:backend-agent
            #:backend-card
            #:grpc-method
-           #:+a2a-grpc-service+))
+           #:+a2a-grpc-service+
+           #:grpc-a2a-transport
+           #:grpc-a2a-connect
+           #:grpc-a2a-listen))
 
 (in-package #:a2a-backend-grpc)
