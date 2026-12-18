@@ -12,7 +12,12 @@
    (agent :initarg :agent :accessor backend-agent :initform nil)
    (card :initarg :card :accessor backend-card :initform nil)))
 
-(defun make-grpc-a2a-backend (&key target transport agent card backend)
+(defun make-grpc-a2a-backend (&key target transport agent card backend credentials metadata)
+  "A2A client over gRPC. TARGET (host:port) opens a GRPC-A2A-TRANSPORT with
+CREDENTIALS, METADATA and BACKEND (see GRPC-A2A-CONNECT): METADATA carries the
+caller's credentials, e.g. (:authorization \"Bearer t\") (0.3.0). Or pass
+TRANSPORT, or AGENT for a same-image agent."
+  (declare (ignore credentials metadata))
   (make-instance 'grpc-a2a-backend
                  :target target
                  :agent agent
@@ -28,6 +33,33 @@
 
 (defun grpc-method (name)
   (format nil "~a/~a" +a2a-grpc-service+ name))
+
+(defclass grpc-a2a-transport (rpc-protocol-grpc:grpc-rpc-transport)
+  ()
+  (:documentation
+   "An rpc-protocol-grpc transport that speaks A2A over gRPC (0.3.0). Messages
+are the A2A JSON objects as UTF-8 octets (wave 1; not the a2a.proto
+messages). Serving: methods arrive as their short names (SendMessage, ...),
+A2A errors leave as gRPC statuses (task not found = :NOT-FOUND, ...).
+Calling: :NOT-FOUND comes back as A2A-TASK-NOT-FOUND. Unary methods only:
+the streaming ones are not served over this transport."))
+
+(defun grpc-a2a-connect (target &key credentials metadata backend)
+  "Client GRPC-A2A-TRANSPORT to TARGET (host:port). METADATA is sent with
+every call: put the caller's credentials there, e.g.
+(:authorization \"Bearer t\"); keys the gRPC backend uses itself
+(:http-backend, :http-client, ...) are not sent."
+  (declare (ignore target credentials metadata backend))
+  (error "grpc-a2a-connect: not implemented"))
+
+(defun grpc-a2a-listen (&key (host "127.0.0.1") port credentials metadata backend)
+  "Server GRPC-A2A-TRANSPORT for A2A-PROTOCOL:SERVE-A2A, which returns the
+stop function and the GRPC-PROTOCOL:GRPC-SERVER. Pass :AUTHENTICATE to
+SERVE-A2A: a function of the incoming call (a GRPC-PROTOCOL:GRPC-ACCEPT-STREAM;
+read its metadata) to a principal or NIL. Each call then runs as that
+principal; NIL = anonymous."
+  (declare (ignore host port credentials metadata backend))
+  (error "grpc-a2a-listen: not implemented"))
 
 (defun %local (backend)
   (backend-agent backend))
