@@ -1,9 +1,9 @@
 (defsystem "a2a-backend-grpc"
-  :version "0.3.0"
+  :version "0.3.1"
   :description "gRPC / protobuf binding for a2a-protocol"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ((:version "a2a-protocol" "0.5.0") (:version "rpc-protocol" "0.3.0")
+  :depends-on ((:version "a2a-protocol" "0.8.0") (:version "rpc-protocol" "0.3.0")
                (:version "rpc-protocol-grpc" "0.3.0") (:version "grpc-protocol" "0.3.0")
                "encoding-protocol")
   :properties (:cl-repo (:ci (:with ("dissect" "http-server-backend-http2" "http2"))))
